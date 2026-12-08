@@ -1,0 +1,1 @@
+window.SCENE={"have": ["cloud", "crop-1", "crop-2", "crop-3", "crop-4", "crop-5", "crop-6", "facility", "farmhouse", "farmhouse-dusk", "field", "globe", "land", "satellite", "sun", "tractor", "turbine-rotor", "turbine-tower"], "sketchSections": true};
