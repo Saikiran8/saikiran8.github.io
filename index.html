@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saikiran Kolloju Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="images/scene/manifest.js"></script>
+<style>
+/* VOICE a personal site for sustainability and agriculture teams: a sketchbook that plays as you scroll
+   IDEA one growing season, watched from orbit: the satellite finds a field, the crop grows, wind and rain, harvest, dusk
+   PICTURE ink sketch on paper with a few soft clay objects in colour; every object moves with the scroll
+   COLOUR paper and ink lead; leaf green and lime for the crop; water blue; dusk orange at the end
+   TYPE DM Serif Display + Inter text
+   LAYOUT laptop: scene fixed behind, paper cards on the left with open gaps; phone: cards full width, scene in the gaps */
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#1d2420;--soft:#56615b;--leaf:#3f7d3a;--lime:#c9db6b;--deep:#1f4d35;--blue:#2f6fb8;--rule:#dcdfd7;--panel:#f2f4ec;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* the scene */
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--paper);isolation:isolate;pointer-events:none}
+.L{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity}
+.L>img,.L>svg,.L>div>img,.L>div>svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:50% 100%}
+.L>div{position:absolute;inset:0}
+.bk{mix-blend-mode:multiply}.bk>img{object-position:50% 0}
+#globe,#sun,#cloud,#sat{transform-origin:50% 50%}
+#globe>img,#sun>img,#cloud>img,#sat>img{object-position:50% 50%}
+.tb .rt{inset:auto;will-change:transform}
+.tb .rt>img,.tb .rt>svg{object-position:50% 50%}
+#dusk,#night{position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
+#dusk{background:linear-gradient(#26305e 0%,#7a5486 34%,#e2895c 62%,#f4c483 100%)}
+#night{background:#1a2142}
+#fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+
+/* content */
+main,footer{position:relative;z-index:1}
+.panel{background:rgb(255 255 255/.94);border:1.5px solid var(--ink);border-radius:22px;box-shadow:5px 6px 0 var(--ink);padding:clamp(20px,3vw,40px);max-width:680px}
+.sec{padding:24vh max(5vw,16px) 0}
+.panel+.panel{margin-top:16vh}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--leaf);margin-bottom:10px}
+.panel h2{font-size:clamp(34px,4vw,50px)}
+.sub,.lead{color:var(--soft);margin:12px 0 0;max-width:60ch}
+
+.topnav{position:fixed;z-index:5;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px 18px;width:max-content;max-width:calc(100% - 24px);padding:6px 18px;border-radius:99px;background:rgb(255 255 255/.94);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.topnav b{font:400 20px "DM Serif Display",Georgia,serif;white-space:nowrap}
+.topnav .links{display:flex;gap:0 16px}
+.topnav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 0;white-space:nowrap}
+.topnav a:hover{text-decoration:underline}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(76px + 9vh) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,4.6vw,66px);max-width:17ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:40ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border:1.5px solid var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:hover{box-shadow:3px 3px 0 var(--leaf)}
+.open{display:inline-flex;gap:10px;align-items:center;margin:16px 0 0;font-size:15px;color:var(--ink);max-width:560px;background:rgb(255 255 255/.9);border:1px solid var(--rule);padding:8px 14px;border-radius:14px}.open i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgb(63 125 58/.18)}
+.cue{display:inline-flex;gap:8px;align-items:center;margin-top:34px;font-size:14px;color:var(--soft)}
+.cue i{width:18px;height:28px;border:1.5px solid var(--soft);border-radius:10px;position:relative}
+.cue i:after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(8px);opacity:0}}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:0;overflow:hidden;background:var(--rule);max-width:900px}
+.figs div{padding:20px 22px;background:#fff}
+.figs b{display:block;font:400 clamp(32px,3vw,44px)/1 "DM Serif Display",Georgia,serif;color:var(--leaf);white-space:nowrap}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding:16px}.figs b{font-size:32px}}
+.figs span{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.4}
+
+
+.map.panel{max-width:960px}
+aa@media(max-width:760px){}
+
+
+.case{max-width:720px}
+.art{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#fff;border:1.5px solid var(--ink);margin-bottom:20px}
+.art img{width:100%;height:100%;display:block;object-fit:cover}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ink);background:var(--lime);border:1.5px solid var(--ink);padding:3px 12px;border-radius:99px}
+.case h3{font-size:clamp(30px,3vw,40px);margin-top:12px}
+.org{color:var(--soft);font-size:14px;margin-top:6px}
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.loop div{background:var(--panel);border-radius:12px;padding:14px 16px}
+.loop div.hit{background:var(--deep);color:#eef5f0;grid-column:1/-1}
+.loop h4{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--soft)}
+.loop div.hit h4{color:#b9cfc3}
+.loop p{margin:0;font-size:15px;line-height:1.5}
+.loop .big{display:block;font:400 30px/1.05 "DM Serif Display",Georgia,serif;color:var(--lime);margin-bottom:4px}
+
+.bring.panel{max-width:900px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
+.bimg{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1.5px solid var(--ink);margin-bottom:14px;background:#fff}
+.col h3{font-size:26px;margin-bottom:6px}
+.col p{margin:0;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font-size:14px;background:var(--panel);border:1px solid var(--rule);border-radius:99px;padding:6px 13px}
+
+.tl{position:relative;margin-top:22px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--ink)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:18px;padding:12px 0}
+.row:before{content:"";position:absolute;left:-26px;top:19px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.row:first-child:before{background:var(--lime)}
+.when{color:var(--soft);font-size:15px;white-space:nowrap;padding-top:2px}
+.row b{font-weight:600;font-size:17px}
+.row p{margin:4px 0 0;color:var(--soft);font-size:15px}
+
+.close{min-height:96vh;padding-bottom:12vh}
+.close h2{font-size:clamp(36px,4.6vw,58px)}
+.close p{color:var(--soft);font-size:17px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{padding:16px max(5vw,16px);font-size:13px;color:#e9ecf5}
+
+.act{position:fixed;z-index:4;right:max(2vw,12px);bottom:max(2vh,12px);display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:99px;background:rgb(255 255 255/.94);border:1.5px solid var(--ink);font-size:13px;pointer-events:none}
+.act b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:12px}
+.act .bar{width:64px;height:3px;border-radius:2px;background:var(--rule);overflow:hidden}
+.act .bar i{display:block;height:100%;width:0;background:var(--leaf)}
+
+/* until the sketch versions of the section pictures arrive, ink the photos */
+.photos .ph{filter:grayscale(1) contrast(1.12) brightness(1.06)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+ .sec{padding-top:30vh}
+ .panel+.panel{margin-top:22vh}
+ .panel{box-shadow:4px 4px 0 var(--ink);border-radius:18px;background:rgb(255 255 255/.93)}
+ .topnav b{display:none}
+ .topnav{padding:2px 14px;width:calc(100% - 24px);border-radius:16px}
+ .topnav .links{overflow-x:auto;scrollbar-width:none;width:100%;gap:0 14px}
+ .hero{padding-top:calc(64px + 5vh)}
+   .act .bar{display:none}
+}
+@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob,.cue i:after{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+
+<nav class="topnav" aria-label="Sections"><b>Saikiran Kolloju</b><div class="links"><a href="#do">What I do</a><a href="#work">Work</a><a href="#bring">Skills</a><a href="#path">Experience</a><a href="#contact">Contact</a></div></nav>
+<div class="act" id="act" aria-hidden="true"><b id="actn">01</b><span id="actt">Orbit</span><span class="bar"><i id="actb"></i></span></div>
+
+<main>
+<header class="hero" id="hero">
+  <span class="eyebrow">Saikiran Kolloju · Cloud, Data and Geospatial Engineer</span>
+  <h1>I build cloud and data systems for earth observation and sustainability.</h1>
+  <p>Scroll through one season on Earth, seen from orbit: a field that needs attention, a methane leak, the wind and the harvest.</p>
+  <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  <p class="open"><i></i>Open to cloud, data and geospatial engineering roles in earth observation, climate and sustainability.</p>
+  <span class="cue"><i></i>Scroll to play</span>
+</header>
+
+<section class="sec" id="figs" aria-label="Key figures">
+  <div class="panel figs">
+    <div><b>500+</b><span>satellite datasets processed every day</span></div>
+    <div><b>6+</b><span>legacy platforms moved to cloud data warehouses</span></div>
+    <div><b>3</b><span>clouds: AWS, Google Cloud and Azure</span></div>
+    <div><b>$4.5–9k</b><span>projected yearly cloud savings</span></div>
+  </div>
+</section>
+
+<section class="sec" id="do"><div class="panel bring">
+  <span class="eyebrow">What I do</span>
+  <h2>What I can help with</h2>
+  <div class="cols" id="cols"></div>
+</div></section>
+
+<section class="sec" id="work">
+  <div class="panel"><span class="eyebrow">Selected work</span><h2>Four projects across emissions, land and the cloud</h2>
+  <p class="sub">Each one in three parts: the problem, what I built and the result. Internal code, data and designs stay with the teams I worked with.</p></div>
+  <div id="cases"></div>
+</section>
+
+<section class="sec" id="bring"><div class="panel bring">
+  <span class="eyebrow">Skills</span>
+  <h2>Tools I work with</h2>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section class="sec" id="path"><div class="panel">
+  <span class="eyebrow">Experience</span>
+  <h2>Where I've worked</h2>
+  <div class="tl" id="pathlist"></div>
+</div></section>
+
+<section class="sec close" id="contact"><div class="panel">
+  <span class="eyebrow">Next season</span>
+  <h2>Working on climate, land or earth observation? Let's talk.</h2>
+  <p>If your team is working with satellite or field data, I'd be glad to hear what you're building. I'm always happy to talk through how I'd approach a problem, from the baseline to the impact it could have.</p>
+  <p>I'm open to cloud, data and geospatial engineering roles, and to projects where this experience could be useful.</p>
+  <div class="btns">
+    <a class="btn" href="https://www.linkedin.com/in/saikirankolloju18/">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/Saikiran8/">GitHub</a>
+    <a class="btn ghost" href="https://medium.com/@kollojusaikiran">Writing</a>
+  </div>
+</div></section>
+</main>
+<footer>Saikiran Kolloju · Cloud, data and geospatial engineering for sustainability and earth observation · Figures marked projected are estimates, not measured results.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const SC=window.SCENE||{have:[],sketchSections:false};
+if(!SC.sketchSections)document.body.classList.add('photos');
+
+
+const cases=[
+ {k:"eo",alt:"A magnifying glass over one field in a patchwork of farmland",t:"Field-level crop intelligence from orbit",o:"American Prime Sustainable Solutions · 2026–now",tag:"Earth observation",
+  l:[["Baseline","Seeing a field's season meant stitching satellite, climate and crop records by hand."],["Intervention","A multi-source pipeline pulling Sentinel-2, Landsat and NASA HLS imagery per field, masking cloud, computing indices and crop productivity."],["Impact","10+ indices","per field, as clean season time series, maps and quality reports."],["Ripple","The same field history feeds crop mapping, alerts and an AI field assistant."]]},
+ {k:"ai",alt:"A farmer's hand holding soil beside a rugged tablet on a fence post",t:"Evidence-grounded AI for agronomy",o:"American Prime Sustainable Solutions · in development",tag:"Trustworthy AI",
+  l:[["Baseline","It was hard to tell what an AI answer about a field was based on."],["Intervention","A shared data contract for field, crop history, satellite, weather and soil moisture, each value with units, time, source and missing-data state."],["Impact","Traceable answers","every claim points to its data, and uncertainty is stated openly."],["Ripple","Groundwork for the team to build its own AI orchestration: retrieval, tools and guardrails."]]},
+ {k:"research",alt:"Stacked satellite image tiles beside server racks",t:"Methane emissions monitoring from space, made production-grade",o:"LumenUs Scientific · 2025",tag:"Methane emissions",
+  l:[["Baseline","Satellite analysis for spotting methane emissions ran as research scripts, on demand."],["Intervention","Distributed processing, authenticated analytics APIs, decoupled workers and dashboards for latency, errors and health."],["Impact","500+ datasets","of Sentinel-2 processed daily into emissions analyses and map overlays."],["Ripple","Emissions researchers had a dependable service, and we worked closely together to keep the science and the engineering in step."]]},
+ {k:"infra",alt:"A small data centre beside a country road through farmland",t:"Infrastructure that follows the data",o:"American Prime Sustainable Solutions · 2026",tag:"Cloud and cost",
+  l:[["Baseline","Compute sat in a different region from the satellite archives it read all day."],["Intervention","Infrastructure as code for networks, databases, queues and storage, gated deployments, least-privilege access, and a plan to co-locate compute with the data."],["Impact","$4.5–9k a year","projected savings from less cross-region data transfer."],["Ripple","Repeatable environments, and less data moved for the same science."]]}
+];
+
+$('cases').innerHTML=cases.map(c=>`<article class="panel case" id="case-${c.k}"><div class="art"><img class="ph" src="images/${c.k}.jpg" alt="${esc(c.alt)}" width="1400" height="875" loading="lazy"></div><span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><div class="org">${esc(c.o)}</div><div class="loop"><div><h4>The problem</h4><p>${esc(c.l[0][1])}</p></div><div><h4>What I built</h4><p>${esc(c.l[1][1])}</p></div><div class="hit"><h4>The result</h4><span class="big">${esc(c.l[2][1])}</span><p>${esc(c.l[2][2])}</p></div></div></article>`).join('');
+
+
+
+const ico=a=>a;
+const cols=[
+ [ico(`<rect x="10" y="30" width="10" height="10" fill="#7cc46f"/><rect x="23" y="30" width="10" height="10" fill="#c9db6b"/><rect x="36" y="30" width="10" height="10" fill="#3f8a3a"/><rect x="22" y="10" width="12" height="9" rx="2" fill="#eef5f0"/><path d="M28 19 L18 30 H38Z" fill="#e9f7c8" opacity=".4"/>`),"Earth observation that ships","Sentinel-2, Landsat and NASA HLS imagery turned into clean time series, maps and reports for emissions, land and crops, on a schedule, with quality checks built in."],
+ [ico(`<rect x="12" y="14" width="14" height="18" rx="3" fill="#c9db6b"/><path d="M26 23h8" stroke="#eef5f0" stroke-width="3"/><rect x="34" y="14" width="10" height="28" rx="3" fill="#eef5f0"/><circle cx="39" cy="22" r="2" fill="#4f93e6"/><circle cx="39" cy="32" r="2" fill="#7cc46f"/>`),"Research made dependable","I enjoy working alongside scientists, from methane researchers to agronomists, learning the method and helping turn notebooks into monitored services, so the science can run every day."],
+ [ico(`<rect x="12" y="14" width="32" height="22" rx="7" fill="#eef5f0"/><path d="M20 36l-4 8 10-8z" fill="#eef5f0"/><circle cx="22" cy="25" r="3" fill="#7cc46f"/><circle cx="31" cy="25" r="3" fill="#c9db6b"/><circle cx="40" cy="25" r="0" fill="#4f93e6"/><path d="M36 22l3 3 5-6" stroke="#4f93e6" stroke-width="3" fill="none"/>`),"Cloud and data you can trust","Infrastructure as code on AWS, Google Cloud and Azure, cloud data warehouses, cost-aware architecture, and data contracts with units, sources and explicit gaps, so every number can be checked."]
+];
+const bimg=[['bring-eo','An earth-observation satellite above green farmland'],['bring-research','A soil probe in a clod of soil with a sprout, on an open field notebook'],['bring-ai','A magnifying glass over a corn leaf showing a small yellow patch']];
+$('cols').innerHTML=cols.map((c,i)=>`<div class="col"><img class="bimg ph" src="images/${bimg[i][0]}.jpg" alt="${bimg[i][1]}" width="1000" height="750" loading="lazy"><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+const chips=["AWS · Google Cloud · Azure","Terraform","Docker · Kubernetes","GitHub Actions","Python · FastAPI","PostgreSQL","Cloud data warehouses","Data pipelines and quality checks","Monitoring and alerting","Cost optimisation","Sentinel-2 · Landsat · NASA HLS","STAC APIs","Methane emissions monitoring","NDVI · EVI · LSWI","Crop productivity (VPM)","Pydantic data contracts","LLM grounding and guardrails"];
+$('chips').innerHTML=chips.map(c=>`<span>${esc(c)}</span>`).join('');
+const path=[
+ ["2026 – now","Cloud Systems Engineer, American Prime Sustainable Solutions","Satellite crop analytics, cloud infrastructure and the data foundation for an AI agronomy assistant."],
+ ["2025","Cloud Services Engineer, LumenUs Scientific","Worked alongside scientists to turn satellite methane-emissions research into monitored, scalable services."],
+ ["2025","MS, Computer Software Engineering, Northeastern University","Cloud computing and network structures; built a geospatial analytics platform for Sentinel-2 data."],
+ ["2022 – 2023","Senior Cloud Data Engineer, LTIMindtree","Migrated 6+ legacy platforms to cloud warehouses; reusable infrastructure modules for many teams."],
+ ["2022","DevOps Engineer, Shunyeka","Containerised services for Kubernetes and helped lead an on-premises move to AWS."]
+];
+$('pathlist').innerHTML=path.map(p=>`<div class="row"><div class="when">${esc(p[0])}</div><div><b>${esc(p[1])}</b><p>${esc(p[2])}</p></div></div>`).join('');
+
+}
+
+/* ───────── the screenplay: one drawn scene that plays with the scroll ───────── */
+{
+const $=id=>document.getElementById(id);
+const SC=window.SCENE||{have:[]};const HAVE=new Set(SC.have||[]);
+const INK='#1d2420';
+const cl=v=>Math.min(1,Math.max(0,v)),seg=(a,x,y)=>cl((a-x)/(y-x)),ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const bump=(a,x0,x1,x2,x3)=>seg(a,x0,x1)-seg(a,x2,x3);
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(7);
+
+/* drawn stand-ins, in the same ink + clay look the Gemini images use */
+const S=(vb,body)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMax meet">${body}</svg>`;
+const g=(id,a,b,r)=>r?`<radialGradient id="${id}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`:`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const hatch=(id,ang,gap,w=1)=>`<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${gap}" stroke="${INK}" stroke-width="${w}"/></pattern>`;
+const FB={
+ satellite:()=>S('0 0 300 300',`<defs>${g('sP','#5b93e3','#284f9c')}${g('sB','#ffffff','#aeb6c0',1)}${g('sG','#f6d27a','#b9862c')}</defs>
+  <path d="M110 150H190" stroke="${INK}" stroke-width="4"/>
+  ${[14,190].map(x=>`<rect x="${x}" y="132" width="96" height="36" rx="6" fill="url(#sP)" stroke="${INK}" stroke-width="2.5"/><path d="M${x+24} 133V167M${x+48} 133V167M${x+72} 133V167M${x+1} 150H${x+95}" stroke="#a9c8ff" stroke-width="1.3"/><path d="M${x+6} 138H${x+40}" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>`).join('')}
+  <path d="M150 112V92" stroke="${INK}" stroke-width="2.5"/><circle cx="150" cy="89" r="5" fill="#c9db6b" stroke="${INK}" stroke-width="2"/>
+  <rect x="118" y="110" width="64" height="78" rx="16" fill="url(#sB)" stroke="${INK}" stroke-width="2.5"/>
+  <rect x="118" y="158" width="64" height="20" fill="url(#sG)" stroke="${INK}" stroke-width="2"/>
+  <ellipse cx="136" cy="126" rx="9" ry="5" fill="#fff" opacity=".9"/>
+  <circle cx="150" cy="196" r="10" fill="#2a3440" stroke="${INK}" stroke-width="2.5"/><circle cx="147" cy="193" r="3" fill="#fff"/>`),
+ globe:()=>{let o=`<defs><clipPath id="gC"><circle cx="200" cy="200" r="186"/></clipPath><mask id="gM"><rect width="400" height="400" fill="#fff"/><circle cx="170" cy="164" r="182" fill="#000"/></mask>${hatch('gH',35,6,1.1)}<pattern id="gF" width="13" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="11" height="11" fill="none" stroke="${INK}" stroke-width=".8"/><path d="M2 5H11M2 8H11" stroke="${INK}" stroke-width=".5"/></pattern></defs><circle cx="200" cy="200" r="186" fill="#fff"/><g clip-path="url(#gC)">`;
+  [.28,.6,.86].forEach(k=>o+=`<ellipse cx="200" cy="200" rx="${186*k}" ry="186" fill="none" stroke="${INK}" stroke-width="1" opacity=".45"/>`);
+  [-55,-28,0,28,55].forEach(l=>{const y=200+186*Math.sin(l*Math.PI/180),w=186*Math.cos(l*Math.PI/180);o+=`<ellipse cx="200" cy="${y}" rx="${w}" ry="${w*.12}" fill="none" stroke="${INK}" stroke-width="1" opacity=".45"/>`});
+  o+=`<path d="M112 118C146 84 212 92 232 128C252 166 220 190 236 226C246 258 204 282 174 262C150 248 160 214 128 204C98 194 88 146 112 118Z" fill="url(#gF)" stroke="${INK}" stroke-width="2"/><path d="M256 248C282 232 322 244 330 274C338 300 306 330 280 318C262 310 240 280 256 248Z" fill="url(#gF)" stroke="${INK}" stroke-width="2"/><path d="M276 96C300 92 318 110 310 128C300 140 280 132 274 120Z" fill="url(#gF)" stroke="${INK}" stroke-width="2"/><path d="M150 150C170 175 168 200 190 210" fill="none" stroke="${INK}" stroke-width="1.6"/><rect width="400" height="400" fill="url(#gH)" mask="url(#gM)" opacity=".8"/></g><circle cx="200" cy="200" r="186" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  return S('0 0 400 400',o)},
+ land:()=>{const VX=1050,VY=258,HY=272;let o=`<defs>${hatch('lH',60,7,1)}${hatch('lR',0,9,1)}${hatch('lD',-35,5,.9)}<clipPath id="lG"><rect x="0" y="${HY}" width="2100" height="700"/></clipPath></defs>`;
+  o+=`<path d="M0 ${HY} C160 226 300 236 460 254C620 274 700 222 880 230C1040 238 1100 266 1260 260C1420 252 1520 212 1700 222C1860 232 1960 256 2100 248L2100 ${HY}Z" fill="#fff" stroke="${INK}" stroke-width="2.2"/>`;
+  o+=`<path d="M300 262C420 250 560 266 640 ${HY}H300Z M1500 236C1600 226 1680 240 1760 ${HY}H1500Z" fill="url(#lD)" opacity=".6"/>`;
+  [[180,250,12],[232,247,9],[620,262,10],[1180,262,13],[1230,258,9],[1860,240,12],[1905,242,8]].forEach(([x,y,r])=>o+=`<path d="M${x} ${y}V${y-r*1.4}" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y-r*1.9}" r="${r}" fill="url(#lD)" stroke="${INK}" stroke-width="1.8"/>`);
+  o+=`<path d="M0 ${HY}H2100" stroke="${INK}" stroke-width="1.6"/><g clip-path="url(#lG)">`;
+  const ks=[];for(let k=-11;k<=11;k++)ks.push(VX+k*240*(1+Math.abs(k)*.06));
+  const ys=[.06,.14,.26,.42,.62,.9,1.25].map(d=>HY+628*d*d+6*d);
+  const px=(xb,y)=>VX+(xb-VX)*(y-VY)/(900-VY);
+  ks.forEach(xb=>o+=`<path d="M${VX} ${VY}L${xb} 900" stroke="${INK}" stroke-width="1.1" opacity=".55"/>`);
+  ys.forEach(y=>o+=`<path d="M0 ${y}H2100" stroke="${INK}" stroke-width="1.1" opacity=".6"/>`);
+  for(let i=0;i<ks.length-1;i++)for(let j=0;j<ys.length-1;j++){const k=i-11;if(((i*7+j*3)%4)!==0)continue;if(k>=-1&&k<=6&&j>=2)continue;
+   const y0=ys[j],y1=ys[j+1];o+=`<polygon points="${px(ks[i],y0)},${y0} ${px(ks[i+1],y0)},${y0} ${px(ks[i+1],y1)},${y1} ${px(ks[i],y1)},${y1}" fill="url(#${j%2?'lR':'lH'})" opacity=".55"/>`}
+  o+=`<path d="M520 900C620 700 760 520 860 420S960 300 990 ${HY}" fill="none" stroke="${INK}" stroke-width="2"/><path d="M640 900C700 720 820 540 900 430S990 300 1004 ${HY}" fill="none" stroke="${INK}" stroke-width="2"/></g>`;
+  return `<svg viewBox="0 0 2100 900" preserveAspectRatio="xMidYMin meet">${o}</svg>`},
+ field:()=>S('0 0 320 180',`<defs>${g('fT','#eef4b0','#b2cc62')}${g('fS','#b98a5e','#7f5636')}</defs><path d="M20 140L300 140L300 156Q300 162 294 162L26 162Q20 162 20 156Z" fill="url(#fS)" stroke="${INK}" stroke-width="2.4"/><path d="M70 40L250 40L300 140L20 140Z" fill="url(#fT)" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>${Array.from({length:9},(_,i)=>`<path d="M${88+i*20} 42L${48+i*31} 138" stroke="#7e9c3e" stroke-width="3.2" stroke-linecap="round"/>`).join('')}<path d="M80 48L150 48" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>`),
+ crop:i=>{const gold=i>=5,gr=gold?['#f6d77e','#c1892c']:['#9edb72','#3c8a38'];let o=`<defs>${g('cS','#c0926a','#7f5636')}${g('cL'+i,gr[0],gr[1])}</defs><rect x="18" y="234" width="264" height="34" rx="16" fill="url(#cS)" stroke="${INK}" stroke-width="2.5"/><path d="M40 246H120M170 252H250" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`;
+  const leaf=(x,y,len,d,c)=>`<path d="M${x} ${y}Q${x+d*len*.45} ${y-len*.5} ${x+d*len} ${y-len*.12}Q${x+d*len*.5} ${y-len*.12} ${x} ${y+5}Z" fill="${c}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  if(i==1)return S('0 0 300 300',o+`<path d="M150 232Q146 218 156 210" fill="none" stroke="#6fbf4f" stroke-width="4" stroke-linecap="round"/><ellipse cx="150" cy="236" rx="11" ry="7" fill="#efd39a" stroke="${INK}" stroke-width="2"/>`);
+  const H={2:26,3:86,4:188,5:188,6:16}[i],n={2:2,3:4,4:6,5:6,6:0}[i];
+  [72,150,228].forEach((x,p)=>{const h=H*(1-p%2*.06);
+   if(i==6){o+=`<rect x="${x-5}" y="${236-h}" width="10" height="${h}" rx="2" fill="url(#cL6)" stroke="${INK}" stroke-width="1.8"/><path d="M${x-5} ${236-h}l5 -5 5 5" fill="none" stroke="${INK}" stroke-width="1.6"/>${leaf(x+6,234,26,1,'url(#cL6)')}`;return}
+   o+=`<rect x="${x-4}" y="${236-h}" width="8" height="${h}" rx="4" fill="url(#cL${i})" stroke="${INK}" stroke-width="1.6"/>`;
+   for(let k=0;k<n;k++){const y=236-h*(k+1)/(n+1.2),len=(i==2?20:30)+h*.28*(1-k/(n+1)),d=k%2?1:-1;o+=leaf(x,y,len,d,`url(#cL${i})`)}
+   if(i>=4){const cy=236-h*.5;o+=`<ellipse cx="${x+9}" cy="${cy}" rx="7" ry="19" transform="rotate(16 ${x+9} ${cy})" fill="${gold?'#f4c84a':'#a8d672'}" stroke="${INK}" stroke-width="1.8"/>`;o+=`<path d="M${x} ${236-h}l-8 -16M${x} ${236-h}l1 -19M${x} ${236-h}l9 -15" stroke="${gold?'#b8862c':'#c9a95c'}" stroke-width="2.2" stroke-linecap="round"/>`}});
+  return S('0 0 300 300',o)},
+ tower:()=>S('0 0 90 160',`<defs><linearGradient id="tW" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfc6cd"/></linearGradient></defs><path d="M41 12H49L55 158H35Z" fill="url(#tW)" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="32" y="3" width="28" height="11" rx="5" fill="url(#tW)" stroke="${INK}" stroke-width="2"/>`),
+ rotor:()=>`<svg viewBox="-100 -100 200 200"><defs><linearGradient id="rW" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c2c9d0"/></linearGradient></defs>${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M-5 -8C-10 -40 -7 -72 -1 -97C6 -72 9 -40 5 -8Z" fill="url(#rW)" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`).join('')}<circle r="9" fill="#fff" stroke="${INK}" stroke-width="2"/></svg>`,
+ cloud:()=>S('0 0 320 180',`<defs>${g('kC','#f2f5fa','#9fb0c8',1)}</defs><path d="M70 130C40 130 30 100 55 88C50 60 85 45 108 58C120 30 170 25 188 55C205 38 245 45 248 75C280 75 292 110 268 128C262 132 255 133 250 133H75Z" fill="url(#kC)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M80 124H250" stroke="#7d8fa9" stroke-width="5" stroke-linecap="round" opacity=".5"/><path d="M98 64C108 54 122 54 130 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${[[110,150],[160,160],[210,148]].map(([x,y])=>`<path d="M${x} ${y-10}Q${x+6} ${y} ${x} ${y+3}Q${x-6} ${y} ${x} ${y-10}Z" fill="#7fb0e6" stroke="${INK}" stroke-width="1.5"/>`).join('')}`),
+ tractor:()=>S('0 0 320 240',`<defs>${g('tR','#f47a68','#b3302a')}${g('tK','#4a4f55','#1d2024',1)}</defs><rect x="118" y="78" width="8" height="40" rx="3" fill="#555" stroke="${INK}" stroke-width="2"/><path d="M40 122Q40 112 50 112H176V166H40Z" fill="url(#tR)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M170 58H246Q254 58 254 66V166H170Z" fill="url(#tR)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><rect x="184" y="70" width="56" height="44" rx="6" fill="#cfe6f5" stroke="${INK}" stroke-width="2"/><path d="M190 76L204 76" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M54 120H160" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><circle cx="226" cy="182" r="48" fill="url(#tK)" stroke="${INK}" stroke-width="2.4"/><circle cx="226" cy="182" r="18" fill="#f3c94d" stroke="${INK}" stroke-width="2"/><circle cx="84" cy="198" r="30" fill="url(#tK)" stroke="${INK}" stroke-width="2.4"/><circle cx="84" cy="198" r="11" fill="#f3c94d" stroke="${INK}" stroke-width="2"/>`),
+ sun:()=>S('0 0 200 200',`<defs>${g('uS','#ffe9a0','#f2913a',1)}</defs><circle cx="100" cy="100" r="80" fill="url(#uS)" stroke="${INK}" stroke-width="2"/><ellipse cx="74" cy="70" rx="18" ry="10" fill="#fff" opacity=".55"/>`),
+ facility:()=>S('0 0 220 165',`<defs>${g('qT','#f4f5f6','#aeb6bf')}${g('qY','#ffe08a','#e48a2c')}</defs><path d="M150 160V40" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M150 160V40" stroke="#d8dde2" stroke-width="5" stroke-linecap="round"/><path d="M150 38C143 26 152 18 150 6C160 16 160 28 150 38Z" fill="url(#qY)" stroke="${INK}" stroke-width="1.8"/><path d="M40 118H150M110 118V150" stroke="${INK}" stroke-width="3"/>${[[22,92,56],[80,104,44]].map(([x,y,w])=>`<path d="M${x} ${y}V158H${x+w}V${y}" fill="url(#qT)" stroke="${INK}" stroke-width="2.2"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${w*.16}" fill="#fff" stroke="${INK}" stroke-width="2.2"/><path d="M${x} ${y+22}H${x+w}" stroke="#d1495b" stroke-width="4"/>`).join('')}<rect x="170" y="128" width="34" height="30" rx="4" fill="url(#qT)" stroke="${INK}" stroke-width="2"/><path d="M178 128V118H196V128" fill="none" stroke="${INK}" stroke-width="2"/>`),
+ farm:d=>S('0 0 320 240',`<defs>${g('fW','#ffffff','#cfd4d8')}${g('fR','#e46a55','#a52f26')}${g('fG','#8b939b','#596169')}</defs>
+  <rect x="276" y="84" width="32" height="126" fill="url(#fW)" stroke="${INK}" stroke-width="2.2"/><path d="M276 86Q292 58 308 86Z" fill="url(#fG)" stroke="${INK}" stroke-width="2.2"/><path d="M276 120H308M276 156H308" stroke="${INK}" stroke-width="1.2" opacity=".5"/>
+  <path d="M162 112L184 74L220 56L256 74L278 112V210H162Z" fill="url(#fR)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><rect x="196" y="140" width="48" height="70" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M196 140L244 210M244 140L196 210" stroke="${INK}" stroke-width="2"/><rect x="208" y="94" width="24" height="20" fill="${d?'#ffd66b':'#3b4650'}" stroke="${INK}" stroke-width="2"/>
+  <rect x="34" y="124" width="122" height="86" fill="url(#fW)" stroke="${INK}" stroke-width="2.4"/><path d="M24 128L95 72L166 128Z" fill="url(#fG)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 146H152M38 166H152M38 186H152" stroke="${INK}" stroke-width=".9" opacity=".35"/>
+  <rect x="52" y="144" width="26" height="26" fill="${d?'#ffd66b':'#3b4650'}" stroke="${INK}" stroke-width="2"/><rect x="112" y="144" width="26" height="26" fill="${d?'#ffd66b':'#3b4650'}" stroke="${INK}" stroke-width="2"/><rect x="84" y="176" width="22" height="34" fill="#8a5a3b" stroke="${INK}" stroke-width="2"/>`)
+};
+const ASP={};
+const pic=(n,fb,cls='')=>HAVE.has(n)?`<img data-n="${n}" src="images/scene/${n}.${n=='land'||n=='globe'?'jpg':'webp'}" alt="" decoding="async">`:fb;
+const tb=id=>`<div class="L tb" id="${id}"><div class="tw">${pic('turbine-tower',FB.tower())}</div><div class="rt">${pic('turbine-rotor',FB.rotor())}</div></div>`;
+const scene=$('scene');
+scene.innerHTML=`<div class="L" id="sun">${pic('sun',FB.sun())}</div>
+<div class="L bk" id="globe">${pic('globe',FB.globe())}</div>
+<div class="L bk" id="land">${pic('land',FB.land())}</div>
+<div class="L" id="farm"><div>${pic('farmhouse',FB.farm(0))}</div><div id="farmD" style="opacity:0">${pic('farmhouse-dusk',FB.farm(1))}</div></div>
+<div class="L" id="fac">${pic('facility',FB.facility())}</div>
+${tb('tb2')}${tb('tb1')}
+<div class="L" id="field">${pic('field',FB.field())}</div>
+<div class="L" id="crop">${[1,2,3,4,5,6].map(i=>`<div class="cs" style="opacity:0">${pic('crop-'+i,FB.crop(i))}</div>`).join('')}</div>
+<div class="L" id="cloud"><div class="bob">${pic('cloud',FB.cloud())}</div></div>
+<div class="L" id="tractor">${pic('tractor',FB.tractor())}</div>
+<div id="dusk"></div><div id="night"></div>
+<svg id="fx"></svg>
+<div class="L" id="sat"><div class="bob">${pic('satellite',FB.satellite())}</div></div>`;
+const E=Object.fromEntries(['sun','globe','land','farm','farmD','fac','tb1','tb2','field','crop','cloud','tractor','dusk','night','fx','sat'].map(k=>[k,$(k)]));
+const PANELS=[...document.querySelectorAll('.panel')];
+const CS=[...E.crop.children];
+const TW=HAVE.has('turbine-tower'),HUBY=TW?.084:.05,TXF=TW?.386:.5,HX=HAVE.has('turbine-rotor')?.508:.5,HYR=HAVE.has('turbine-rotor')?.512:.5;
+const ACTS=['Orbit','Scan','One field','Seed','Growth','Rain','Methane','Wind and gold','Harvest','Dusk','Return'];
+const ANCH=['hero','figs','do','work','case-eo','case-ai','case-research','case-infra','bring','path','contact'];
+
+let W,H,u,cx,hy,G,tops=[],stars=[],drops=[],lastAct=-1;
+const put=(el,x,y,w,h,o=1,tr='')=>{el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate(${x}px,${y}px)${tr}`;el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible'};
+
+const layout=()=>{W=innerWidth;H=innerHeight;const ph=W<=760;
+ u=Math.min(W/(ph?78:140),H/(ph?96:80));cx=W>1100?W*.68:W>760?W*.62:W*.5;hy=H*(ph?.6:.58);
+ const gD=ph?Math.min(W*.95,H*.5):Math.min(H*1.05,W*.55);G={x:cx,y:ph?H*.86:H*.94,D:gD};
+ const r=rnd;stars=Array.from({length:46},()=>[r()*W,r()*H*.5,.6+r()*1.4]);drops=Array.from({length:44},()=>[r(),r(),.7+r()*.6]);
+ tops=ANCH.map((id,i)=>{const e=$(id);return i?e.getBoundingClientRect().top+scrollY-H*.55:0});
+ upd()};
+
+let QX=0;
+const satAt=A=>{const ox=G.x,oy=G.y-G.D*.34,rx=G.D*.66,ry=G.D*.2;
+ const orb=a=>{const t=(214+a*112)*Math.PI/180;return[ox+rx*Math.cos(t),oy+ry*Math.sin(t)]};
+ if(A<=1){const p=orb(A);return[p[0],p[1],1]}
+ const e=orb(1),K=[[1,e[0],e[1],1],[1.7,cx+5*u,H*.17,1],[2.7,cx-u,H*.14,1],[3.5,cx-W*.3,H*.12,.9],[4.4,-24*u,H*.1,.8],[5.2,-24*u,H*.1,.8],[5.21,W+24*u,H*.16,.8],[5.9,QX+7*u,H*.13,1],[6.7,QX-3*u,H*.12,.95],[7.5,-24*u,H*.1,.8],[9.45,-24*u,H*.1,.8],[9.46,W+24*u,H*.22,.85],[10.2,cx+7*u,H*.17,.95],[11,cx-W*.28,H*.13,.9]];
+ for(let i=0;i<K.length-1;i++)if(A<=K[i+1][0]){const t=ease((A-K[i][0])/(K[i+1][0]-K[i][0]));return[lerp(K[i][1],K[i+1][1],t),lerp(K[i][2],K[i+1][2],t),lerp(K[i][3],K[i+1][3],t)]}
+ const k=K[K.length-1];return[k[1],k[2],k[3]]};
+
+let raf=0;
+const upd=()=>{raf=0;const y=scrollY,ph=W<=760;
+ let A=0;for(let i=0;i<tops.length;i++){const a=tops[i],b=tops[i+1];if(b===undefined){A=i+Math.min(.8,(y-a)/H);break}if(y<b){A=i+cl((y-a)/(b-a));break}}
+ A=Math.max(0,A);
+
+ /* act 1: orbit, then fall to the land */
+ const fall=ease(seg(A,.35,1.25));
+ put(E.globe,G.x-G.D/2,G.y-G.D/2+fall*G.D*.6,G.D,G.D,1-seg(A,.75,1.25),` scale(${1+fall*1.6})`);
+ const LH=HAVE.has('land')?.4:.3,la=ASP.land||9/21,lw=Math.max(W*1.04,(H-hy)/(1-LH)/la),lh=lw*la,lo=seg(A,.6,1.25);
+ put(E.land,(W-lw)/2,hy-LH*lh,lw,lh,lo,` scale(${1.14-.14*ease(lo)})`);
+
+ /* sun arcs across the day and sets */
+ const st=seg(A,.9,9.7),sD=10*u;put(E.sun,lerp(W*.1,W*.92,st)-sD/2,hy-sD*.4-(hy-H*.1)*Math.sin(Math.PI*st)-sD/2,sD,sD,seg(A,.9,1.5)*(1-seg(A,9.35,9.8)));
+
+ /* farmhouse on the horizon */
+ const fw=(ph?18:15)*u,fa=ASP.farmhouse||.75,fb=hy+(ph?5:6.5)*u;put(E.farm,cx-(ph?25:22)*u-fw/2,fb-fw*fa,fw,fw*fa,lo);E.farmD.style.opacity=seg(A,9.2,9.7);
+
+ const qw=(ph?16:14)*u,qa=ASP.facility||.75,qb=hy+(ph?5:5.5)*u;QX=cx-(ph?3:4)*u;put(E.fac,QX-qw/2,qb-qw*qa,qw,qw*qa,lo);
+ const qx=QX+qw*.18,qy=qb-qw*qa*.92;
+
+ /* wind turbines: always turning with the scroll, faster and closer in the wind act */
+ const wind=bump(A,6.8,7.1,7.7,8);
+ [[E.tb1,12,5.5,1,0],[E.tb2,27,4,.72,40]].forEach(([el,dx,db,s,ph0])=>{const th=30*u*s*(1+.12*wind),tw=th*9/16,D=24*u*s*(1+.12*wind);
+  put(el,cx+dx*u-tw/2,hy+db*u-th,tw,th,lo);const rt=el.lastChild;rt.style.width=rt.style.height=D+'px';const ia=ASP['turbine-tower']||16/9,iw=Math.min(tw,th/ia),hx=(tw-iw)/2+iw*TXF;rt.style.left=(hx-D*HX)+'px';rt.style.top=(th*HUBY-D*HYR)+'px';rt.style.transformOrigin=`${HX*100}% ${HYR*100}%`;
+  rt.style.transform=`rotate(${ph0+y*.22*(1+s*.2)+620*seg(A,6.8,8)}deg)`});
+
+ /* the one field */
+ const fW=(ph?34:28)*u,fH=fW*(ASP.field||9/16),fx=cx-u,fy=hy+(ph?13:14)*u,lift=ease(seg(A,2,2.6));
+ put(E.field,fx-fW/2,fy-fH/2-lift*1.6*u,fW,fH,seg(A,1.9,2.4)*lo);
+ const ripe=seg(A,7,7.6),hv=seg(A,8.5,9.1);E.field.style.filter=ripe?`sepia(${.55*ripe+.3*hv}) hue-rotate(${-12*ripe}deg) saturate(${1+.4*ripe-.6*hv})`:'';
+
+ /* the crop: seed, sprout, young, tall, gold, then stubble after the tractor */
+ const cW=(ph?34:30)*u,cX=cx+(ph?18:22)*u,cY=H-1.2*u;
+ const tW=(ph?34:30)*u,tX=lerp(W+tW,-tW*1.2,seg(A,8,9.25)),cut=A>=8&&tX<cX;
+ const T=[3,3.6,4.3,5,7.2,99];
+ CS.forEach((c,i)=>{let o=i<5?seg(A,T[i]-.12,T[i]+.12)-seg(A,T[i+1]-.12,T[i+1]+.12):0;if(cut)o=i==5?1:0;c.style.opacity=o});
+ put(E.crop,cX-cW/2,cY-cW,cW,cW,A>2.8?1:0,` rotate(${Math.sin(y/110)*(A>4?1.6:0)}deg)`);
+
+ /* rain cloud */
+ const kW=34*u,kH=kW*(ASP.cloud||9/16),kY=H*(ph?.3:.24),kX=A<4.8?lerp(-kW,cX-2*u,ease(seg(A,4.2,4.8))):lerp(cX-2*u,W+kW,ease(seg(A,5.3,5.9)));
+ put(E.cloud,kX-kW/2,kY-kH/2,kW,kH,seg(A,4.2,4.45)*(1-seg(A,5.7,5.9)));
+
+ /* tractor */
+ const ta=ASP.tractor||.75;put(E.tractor,tX-tW/2,H-.6*u-tW*ta,tW,tW*ta,seg(A,7.95,8.05)*(1-seg(A,9.2,9.3)),` rotate(${Math.sin(y/22)*.8}deg)`);
+
+ /* dusk and night */
+ E.dusk.style.opacity=.8*seg(A,8.9,9.8);E.night.style.opacity=.5*seg(A,9.7,10.3);
+
+ /* the satellite */
+ /* data card: top right, kept clear of the text panels */
+ let DCO=seg(A,2.9,3.2)*(1-seg(A,9.6,9.9)),DCW=ph?196:260,DCX=W-DCW-(ph?12:16),DCY=ph?64:86,DCH=ph?150:188;
+ if(DCO>0&&!ph){let pr=0,fade=1;const near=PANELS.map(p=>p.getBoundingClientRect()).filter(r=>r.bottom>DCY-90&&r.top<DCY+DCH+90);
+  for(const r of near)pr=Math.max(pr,r.right+6);
+  if(pr+16>DCX){const room=W-pr-32;if(room>=220){DCW=Math.min(260,room);DCX=W-DCW-16}
+   else for(const r of near){if(r.right+6>DCX)fade=Math.min(fade,Math.max(0,Math.max(r.top-(DCY+DCH),DCY-r.bottom))/80)}}
+  DCO*=Math.min(1,fade)}
+ let [sx,sy,ss]=satAt(A);const sW=(ph?16:13)*u*ss;
+ if(DCO>0&&!ph&&sx+sW*.5>DCX-8&&sy-sW*.5<DCY+DCH+8){const k=Math.min(1,DCO*1.5);sx=lerp(sx,Math.min(sx,DCX-sW*.5-12),k)}
+ put(E.sat,sx-sW/2,sy-sW/2,sW,sW,1,` rotate(${A<1?-14+A*14:A>9.4?-6:0}deg)`);
+
+ /* drawn effects: orbit line, scan beam, lock-on, rain, wind, stars, window glow */
+ let o=`<defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7e07a" stop-opacity=".55"/><stop offset="1" stop-color="#b7e07a" stop-opacity=".08"/></linearGradient><radialGradient id="gw"><stop offset="0" stop-color="#ffd67a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd67a" stop-opacity="0"/></radialGradient></defs>`;
+ const oo=HAVE.has('globe')?0:1-seg(A,.4,1);if(oo>0)o+=`<ellipse cx="${G.x}" cy="${G.y-G.D*.34}" rx="${G.D*.66}" ry="${G.D*.2}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 8" opacity="${oo*.8}"/>`;
+ const bo=bump(A,1.45,1.75,2.6,2.95);
+ if(bo>0){const scan=1-seg(A,1.6,2.1),tx=fx+Math.sin((A-1.45)*11)*W*.22*scan,hw=fW*(.5+.3*scan);
+  o+=`<polygon points="${sx-.25*sW},${sy+.2*sW} ${sx+.25*sW},${sy+.2*sW} ${tx+hw},${fy+fH*.3} ${tx-hw},${fy+fH*.3}" fill="url(#bm)" opacity="${bo}"/>`}
+ const lk=seg(A,2,2.5),lo2=lk*(1-seg(A,3.2,3.6));if(lo2>0){const p=2*(fW*1.1+fH*1.1);o+=`<rect x="${fx-fW*.55}" y="${fy-fH*.55-lift*1.6*u}" width="${fW*1.1}" height="${fH*1.1}" rx="${2*u}" fill="none" stroke="#3f7d3a" stroke-width="2.5" stroke-dasharray="${p}" stroke-dashoffset="${p*(1-lk)}" opacity="${lo2}"/>`}
+ const ro=seg(A,4.55,4.8)-seg(A,5.25,5.5);if(ro>0){const rx0=kX-kW*.32,rw=kW*.64,ry0=kY+kH*.3,rh=cY-ry0-2*u;
+  drops.forEach(([a,b,s])=>{const dy=((b*rh+y*1.3*s)%rh);const x=rx0+a*rw-dy*.12,yy=ry0+dy;o+=`<path d="M${x} ${yy}l${-.35*u} ${2.2*u}" stroke="#3f6fb0" stroke-width="2" stroke-linecap="round" opacity="${ro*(.5+.5*s)}"/>`})}
+ const pg=seg(A,5.3,6),pf=1-seg(A,6.85,7.2),po=pg*pf;
+ if(po>0){o+=`<radialGradient id="ch4"><stop offset="0" stop-color="#e0559a" stop-opacity=".6"/><stop offset=".55" stop-color="#9b4fd8" stop-opacity=".35"/><stop offset="1" stop-color="#9b4fd8" stop-opacity="0"/></radialGradient>`;
+  for(let k=0;k<8;k++){const t=k/7,px=qx+t*16*u*pg+Math.sin(y/70+k)*.7*u,py=qy-t*11*u*pg,r=(1+t*3.6)*u*pg;o+=`<ellipse cx="${px}" cy="${py}" rx="${r*1.25}" ry="${r}" fill="url(#ch4)" opacity="${po}"/>`}}
+ const hm=bump(A,5.9,6.1,6.65,6.9);if(hm>0){const cs=2.2*u,rev=seg(A,5.9,6.25),gx0=qx-6*u,gy0=qy-16*u,nx=14,ny=9,pcx=qx+8*u,pcy=qy-5.5*u;
+  for(let j=0;j<ny;j++){if(j/ny>rev)break;for(let i=0;i<nx;i++){const x=gx0+i*cs,yy=gy0+j*cs,d=((x+cs/2-pcx)/(10*u))**2+((yy+cs/2-pcy)/(6*u))**2,v=Math.exp(-d*1.6)*pg;if(v<.08)continue;
+   const c=v>.7?'#f6d743':v>.45?'#f08a3c':v>.25?'#d1495b':'#8e44ad';o+=`<rect x="${x}" y="${yy}" width="${cs-1}" height="${cs-1}" fill="${c}" opacity="${hm*(.25+.5*v)}"/>`}}
+  o+=`<path d="M${gx0} ${gy0+rev*ny*cs}H${gx0+nx*cs}" stroke="#f08a3c" stroke-width="2" opacity="${hm*(rev<1?1:0)}"/>`}
+ const mb=bump(A,5.75,5.95,6.55,6.8);if(mb>0){const tx=qx+8*u,ty=qy-5*u;o+=`<linearGradient id="mbm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a3c" stop-opacity=".55"/><stop offset="1" stop-color="#f08a3c" stop-opacity=".06"/></linearGradient><polygon points="${sx-.2*sW},${sy+.2*sW} ${sx+.2*sW},${sy+.2*sW} ${tx+9*u},${ty+5*u} ${tx-9*u},${ty+5*u}" fill="url(#mbm)" opacity="${mb}"/>`}
+ const fs=Math.max(12,1.5*u),pill=(x,yy,txt,bg,fg)=>{const w=txt.length*fs*.56+fs*1.4;x=Math.max(12,Math.min(x,W-w-12));return `<g transform="translate(${x} ${yy})"><rect x="0" y="${-fs*1.05}" width="${w}" height="${fs*1.7}" rx="${fs*.85}" fill="${bg}" stroke="${INK}" stroke-width="1.5"/><text x="${fs*.7}" y="${fs*.32}" font-family="Inter,sans-serif" font-weight="600" font-size="${fs}" fill="${fg}">${txt}</text></g>`};
+ const dt=bump(A,6.1,6.25,6.7,6.9);if(dt>0)o+=`<g opacity="${dt}"><ellipse cx="${qx+8*u}" cy="${qy-5.5*u}" rx="${11*u}" ry="${7.5*u}" fill="none" stroke="#d1495b" stroke-width="2.2" stroke-dasharray="7 6"/>${pill(qx+8*u-6*u,qy-14.5*u,'CH₄ plume detected','#fff','#b3263c')}</g>`;
+ const fx2=bump(A,6.9,7.05,7.35,7.55);if(fx2>0)o+=`<g opacity="${fx2}">${pill(qx-2*u,qy-6*u,'Leak found and fixed','#e9f4dc','#2f6a30')}</g>`;
+ if(wind>0)for(let i=0;i<5;i++){const yy=H*(.18+i*.08);o+=`<path d="M${-W*.1} ${yy}C${W*.25} ${yy-30} ${W*.45} ${yy+30} ${W*.7} ${yy}S${W*1.05} ${yy-20} ${W*1.1} ${yy}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="70 520" stroke-dashoffset="${-(y*2.2+i*173)}" opacity="${wind*.55}"/>`}
+ const so=seg(A,9.6,10.2);if(so>0)stars.forEach(([x,yy,r])=>o+=`<circle cx="${x}" cy="${yy}" r="${r}" fill="#fff" opacity="${so*(.5+r/3)}"/>`);
+ const gl=seg(A,9.2,9.8);if(gl>0)o+=`<circle cx="${cx-(ph?25:22)*u}" cy="${fb-fw*fa*.4}" r="${fw*.55}" fill="url(#gw)" opacity="${gl}"/>`;
+ if(A>9.5){const bl=(Math.sin(y/30)+1)/2;o+=`<circle cx="${sx}" cy="${sy+.36*sW}" r="${.5*u}" fill="#ff6b5a" opacity="${.4+.6*bl}"/>`}
+
+ const yo=bump(A,8.9,9.1,9.6,9.8);if(yo>0)o+=`<g opacity="${yo}">${pill(cX-cW*(ph?.3:.55)-9*u,cY-cW*(ph?.3:.42)-8*u,'Harvest in: yield measured','#fff7dc','#8a5a14')}</g>`;
+ const cp=bump(A,6.9,7.1,7.7,7.9);if(cp>0)o+=`<g opacity="${cp}">${pill(cx+6*u,hy-38*u,'Clean power on','#e8f1fb','#1f5f9e')}</g>`;
+
+ /* the data card: a crop season from seed to yield, and a methane watch */
+ const ho=DCO;
+ if(ho>0){const hw=DCW,f=ph?10.5:13,hx=DCX,hy2=DCY,mode=A>5.25&&A<7.25?'m':'c',hh=DCH;
+  let c=`<g transform="translate(${hx} ${hy2})" opacity="${ho}" font-family="Inter,sans-serif"><rect x="4" y="5" width="${hw}" height="${hh}" rx="14" fill="${INK}"/><rect width="${hw}" height="${hh}" rx="14" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+  const tx=(x,y,t,sz,col,w=500)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${col}">${t}</text>`;
+  if(mode=='c'){const st=[['Seed',3],['Sprout',3.6],['Leaves',4.3],['Tassel',5],['Mature',7.2],['Harvest',8.55]];let cur=0;st.forEach((q,i)=>{if(A>=q[1]-.1)cur=i});
+   c+=tx(14,f*1.8,'FIELD 14 · CORN SEASON',f*.82,'#3f7d3a',700)+tx(14,f*3.4,st[cur][0],f*1.6,INK,600);
+   const dx=(hw-28)/5;st.forEach((q,i)=>{c+=`<circle cx="${14+i*dx}" cy="${f*4.6}" r="${f*.36}" fill="${i<=cur?'#3f7d3a':'#fff'}" stroke="${INK}" stroke-width="1.2"/>`});
+   c+=`<path d="M14 ${f*4.6}H${hw-14}" stroke="${INK}" stroke-width="1" opacity=".25"/>`;
+   const gx0=14,gw=hw-28,gy0=f*6.2,gh=hh-f*6.2-(A>8.4?f*3.4:f*1.6),t=cl((A-3)/5.6),N=40;let d='';
+   for(let i=0;i<=N*t;i++){const q=i/N,v=.12+.72*Math.sin(Math.PI*Math.min(q*1.2,1))**1.4*(q<.78?1:1-(q-.78)*1.4);d+=`${i?'L':'M'}${gx0+q*gw} ${gy0+gh-v*gh}`}
+   c+=`<rect x="${gx0}" y="${gy0}" width="${gw}" height="${gh}" fill="#f4f6ef"/>${tx(gx0+4,gy0+f*.95,'Vegetation index',f*.72,'#56615b')}<path d="${d}" fill="none" stroke="#3f7d3a" stroke-width="2.4" stroke-linecap="round"/>`;
+   if(A>8.4){const yf=seg(A,8.6,9.3);c+=tx(14,hh-f*1.75,'Yield estimate',f*.8,'#56615b')+`<rect x="14" y="${hh-f*1.3}" width="${gw}" height="${f*.6}" rx="${f*.3}" fill="#eee"/><rect x="14" y="${hh-f*1.3}" width="${gw*yf}" height="${f*.6}" rx="${f*.3}" fill="#e0a526"/>`+tx(hw-14-f*4.6,hh-f*1.75,`${(11.2*yf).toFixed(1)} t/ha`,f*.9,INK,700)}
+  }else{const ppb=Math.round(180*pg*pf),stt=A<5.6?'Leak starting at a gas site':A<6.1?'Satellite pass scanning':A<6.6?'Plume detected from orbit':A<6.9?'Alert sent to the operator':'Repaired: next pass is clear',col=A<6.1?'#56615b':A<6.9?'#b3263c':'#2f6a30';
+   c+=tx(14,f*1.8,ph?'METHANE WATCH':'METHANE WATCH · GAS SITE',f*.82,'#b3263c',700)+tx(14,f*4.1,`+${ppb} ppb`,f*2.2,INK,700)+tx(14,f*5.5,'CH₄ above background',f*.8,'#56615b')+tx(14,f*7.2,stt,f*.95,col,600);
+   const passes=[[5.4,.15],[5.75,.55],[6.1,1],[6.45,.95],[6.95,.12],[7.15,.05]],bw=(hw-28)/passes.length,by=hh-f*1.2,bh=hh-f*8.6-f*1.2;
+   passes.forEach(([a,v],i)=>{if(A<a)return;c+=`<rect x="${14+i*bw+2}" y="${by-v*bh}" width="${bw-4}" height="${v*bh}" rx="2" fill="${v>.4?'#d1495b':'#9b4fd8'}" opacity=".85"/>`});
+   c+=`<path d="M14 ${by}H${hw-14}" stroke="${INK}" stroke-width="1"/>`+tx(14,hh-f*.25,'Satellite passes',f*.72,'#56615b')}
+  c+=tx(hw-14-f*4.2,f*1.8,'illustration',f*.7,'#9aa59f')+'</g>';o+=c}
+ E.fx.setAttribute('viewBox',`0 0 ${W} ${H}`);E.fx.innerHTML=o;
+
+ /* act chip */
+ const n=Math.min(10,Math.round(A));if(n!==lastAct){lastAct=n;$('actn').textContent=String(n+1).padStart(2,'0');$('actt').textContent=ACTS[n]}
+ $('actb').style.width=(cl(A/10.4)*100)+'%';
+};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+addEventListener('resize',layout);
+new ResizeObserver(()=>layout()).observe(document.querySelector('main'));
+layout();
+scene.querySelectorAll('img[data-n]').forEach(i=>{const f=()=>{if(i.naturalWidth){ASP[i.dataset.n]=i.naturalHeight/i.naturalWidth;if(W)upd()}};i.complete?f():i.addEventListener('load',f)});
+
+const els=[...document.querySelectorAll('.panel')];
+if('IntersectionObserver' in window){els.forEach(e=>e.classList.add('reveal'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06});els.forEach(e=>io.observe(e))}
+}
+</script>
+</body>
+</html>
